@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright 2016 Google Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,29 +16,30 @@ limitations under the License. -->
 <resources>
     <string name="app_name">Droid Cafe</string>
     <string name="action_settings">Settings</string>
+
+    <!-- MainActivity : liste des desserts -->
     <string name="intro_text">Droid Desserts</string>
-    <string name="choose_a_dessert">Choose a dessert.</string>
     <string name="donuts">Donuts are glazed and sprinkled with candy.</string>
-    <string name="ice_cream_sandwiches">Ice cream sandwiches have
-        chocolate wafers and vanilla filling</string>
+    <string name="ice_cream_sandwiches">Ice cream sandwiches have chocolate wafers and vanilla filling.</string>
     <string name="froyo">FroYo is premium self-serve frozen yogurt.</string>
     <string name="donut_order_message">You ordered a donut.</string>
     <string name="ice_cream_order_message">You ordered an ice cream sandwich.</string>
     <string name="froyo_order_message">You ordered a FroYo.</string>
+
+    <!-- OrderActivity : formulaire de commande -->
+    <string name="title_activity_order">Order Activity</string>
+    <string name="name_label_text">Name</string>
+    <string name="enter_name_hint">Enter your name</string>
+    <string name="address_label_text">Address</string>
+    <string name="enter_address_hint">Enter address</string>
+    <string name="phone_label_text">Phone</string>
+    <string name="enter_phone_hint">Enter phone</string>
+    <string name="note_label_text">Note:</string>
+    <string name="enter_note_hint">Enter note</string>
+
+    <!-- OrderActivity : mode de livraison -->
     <string name="choose_delivery_method">Choose a delivery method:</string>
     <string name="same_day_messenger_service">Same day messenger service</string>
     <string name="next_day_ground_delivery">Next day ground delivery</string>
     <string name="pick_up">Pick up</string>
-    <string name="chosen">"Chosen: "</string>
-    <string name="action_contact">Contact</string>
-    <string name="action_order">Order</string>
-    <string name="action_status">Status</string>
-    <string name="action_favorites">Favorites</string>
-    <string name="action_order_message">You selected Order.</string>
-    <string name="action_status_message">You selected Status.</string>
-    <string name="action_favorites_message">You selected Favorites.</string>
-    <string name="action_contact_message">You selected Contact.</string>
-    <string name="title_activity_order">Order Activity</string>
-    <string name="google_mtv_coord_zoom12">geo:37.422114,-122.086744?z=12</string>
-    <string name="nothing_clicked">onRadioButtonClicked: Nothing clicked.</string>
 </resources>

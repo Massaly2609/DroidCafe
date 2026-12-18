@@ -22,27 +22,26 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.android.material.snackbar.Snackbar;
 
 /**
- * This app shows food images the user can tap, which displays a toast message
- * showing which food item was chosen and launches a second activity.
- * The second activity lets the user choose a delivery method using radio buttons,
- * and displays a Toast message showing the choice. This app is a demo of
- * the options menu, clickable images, and radio buttons.
+ * Droid Cafe, version DroidCafeInput : l'utilisateur touche l'image d'un dessert
+ * pour le commander ; le bouton d'action flottant (panier) ouvre OrderActivity,
+ * qui affiche la commande, le formulaire et le choix du mode de livraison.
  */
 public class MainActivity extends AppCompatActivity {
 
-    /**
-     * Creates the content view, the toolbar, and
-     * the floating action button.
-     * This method is provided in the Basic Activity template.
-     *
-     * @param savedInstanceState Saved instance.
-     */
+    // Clé de l'extra qui transmet la commande à OrderActivity
+    public static final String EXTRA_MESSAGE =
+            "com.example.android.droidcafe.extra.MESSAGE";
+
+    // Message de la commande en cours (dernier dessert choisi)
+    private String mOrderMessage;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -50,22 +49,20 @@ public class MainActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
+        // Le bouton d'action flottant (panier) ouvre l'écran de commande
         FloatingActionButton fab = findViewById(R.id.fab);
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                        .setAction("Action", null).show();
-
+                Intent intent = new Intent(MainActivity.this, OrderActivity.class);
+                intent.putExtra(EXTRA_MESSAGE, mOrderMessage);
+                startActivity(intent);
             }
         });
     }
 
     /**
-     * Inflates the menu, and adds items to the action bar if it is present.
-     *
-     * @param menu Menu to inflate.
-     * @return Returns true if the menu inflated.
+     * Gonfle le menu d'options : ajoute ses éléments à la barre d'application.
      */
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -74,19 +71,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Handles app bar item clicks.
-     *
-     * @param item Item clicked.
-     * @return True if one of the defined items was clicked.
+     * Gère les clics sur les éléments du menu d'options.
      */
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle app bar item clicks here. The app bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
         int id = item.getItemId();
-
-        //noinspection SimplifiableIfStatement
 
         if (id == R.id.action_settings) {
             return true;
@@ -95,42 +84,34 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Shows a message that the donut image was clicked.
+     * Affiche un message court à l'écran.
+     */
+    public void displayToast(String message) {
+        Toast.makeText(getApplicationContext(), message,
+                Toast.LENGTH_SHORT).show();
+    }
+
+    /**
+     * Image du donut touchée : mémorise la commande et l'affiche.
      */
     public void showDonutOrder(View view) {
-        showFoodOrder(getString(R.string.donut_order_message));
+        mOrderMessage = getString(R.string.donut_order_message);
+        displayToast(mOrderMessage);
     }
 
     /**
-     * Shows a message that the ice cream sandwich image was clicked.
+     * Image de l'ice cream sandwich touchée.
      */
     public void showIceCreamOrder(View view) {
-        showFoodOrder(getString(R.string.ice_cream_order_message));
+        mOrderMessage = getString(R.string.ice_cream_order_message);
+        displayToast(mOrderMessage);
     }
 
     /**
-     * Shows a message that the froyo image was clicked.
+     * Image du FroYo touchée.
      */
     public void showFroyoOrder(View view) {
-        showFoodOrder(getString(R.string.froyo_order_message));
-    }
-
-    /**
-     * Displays a Toast message for the food order and starts the OrderActivity activity.
-     *
-     * @param message Message to display.
-     */
-    public void showFoodOrder(String message) {
-        displayToast(message);
-        Intent intent = new Intent(this, OrderActivity.class);
-        startActivity(intent);
-    }
-
-    public void displayToast(String message) {
-        Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
-    }
-
-
-    public void onRadioButtonClicked(View view) {
+        mOrderMessage = getString(R.string.froyo_order_message);
+        displayToast(mOrderMessage);
     }
 }

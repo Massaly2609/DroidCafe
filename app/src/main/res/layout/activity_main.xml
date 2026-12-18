@@ -43,7 +43,6 @@ limitations under the License. -->
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/fab_margin"
-        android:contentDescription="TODO"
-        app:srcCompat="@drawable/ic_map" />
+        app:srcCompat="@drawable/ic_shopping_cart" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

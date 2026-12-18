@@ -16,71 +16,61 @@
 
 package com.example.android.droidcafe;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.RadioButton;
+import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 /**
- * This activity handles radio buttons for choosing
- * a delivery method for an order.
+ * Écran de commande : affiche la commande reçue de MainActivity, le formulaire
+ * (nom, adresse, téléphone, note) et le choix du mode de livraison.
  */
 public class OrderActivity extends AppCompatActivity {
 
-    private static final String TAG_ACTIVITY = OrderActivity.class.getSimpleName();
-
-    /**
-     * Sets the content view to activity_order.
-     * @param savedInstanceState Saved instance.
-     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_order);
+
+        // Récupère la commande transmise par MainActivity et l'affiche
+        Intent intent = getIntent();
+        String message = intent.getStringExtra(MainActivity.EXTRA_MESSAGE);
+        TextView textView = findViewById(R.id.order_textview);
+        textView.setText(message);
     }
 
     /**
-     * Displays the actual message in a toast message.
-     *
-     * @param message Message to display.
+     * Affiche un message court à l'écran.
      */
     public void displayToast(String message) {
-        Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
+        Toast.makeText(getApplicationContext(), message,
+                Toast.LENGTH_SHORT).show();
     }
 
     /**
-     * Checks which radio button was clicked
-     * and displays a toast message to show the choice.
-     *
-     * @param view The radio button view.
+     * Appelée au clic sur un bouton radio : affiche le mode de livraison choisi.
+     * Depuis AGP 8, les identifiants R.id ne sont plus des constantes :
+     * on utilise if / else if au lieu d'un switch.
      */
     public void onRadioButtonClicked(View view) {
-        // Is a button now checked?
         boolean checked = ((RadioButton) view).isChecked();
-        // Check which radio button was clicked
-        switch (view.getId()) {
-            case R.id.sameday:
-                if (checked)
-                    displayToast(getString(R.string.chosen) +
-                            getString(R.string.same_day_messenger_service));
-                break;
-            case R.id.nextday:
-                if (checked)
-                    // Next day delivery
-                    displayToast(getString(R.string.chosen) +
-                            getString(R.string.next_day_ground_delivery));
-                break;
-            case R.id.pickup:
-                if (checked)
-                    // Pick up
-                    displayToast(getString(R.string.chosen) +
-                            getString(R.string.pick_up));
-                break;
-            default:
-                Log.d(TAG_ACTIVITY, getString(R.string.nothing_clicked));
-                break;
+        int id = view.getId();
+        if (id == R.id.sameday) {
+            if (checked) {
+                displayToast(getString(R.string.same_day_messenger_service));
+            }
+        } else if (id == R.id.nextday) {
+            if (checked) {
+                displayToast(getString(R.string.next_day_ground_delivery));
+            }
+        } else if (id == R.id.pickup) {
+            if (checked) {
+                displayToast(getString(R.string.pick_up));
+            }
         }
     }
 }

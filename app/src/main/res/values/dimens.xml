@@ -23,4 +23,6 @@ limitations under the License. -->
     <dimen name="text_margin_bottom">6dp</dimen>
     <dimen name="text_margin_top">24dp</dimen>
     <dimen name="intro_text_size">18sp</dimen>
+    <dimen name="margin_regular">8dp</dimen>
+    <dimen name="margin_wide">24dp</dimen>
 </resources>
