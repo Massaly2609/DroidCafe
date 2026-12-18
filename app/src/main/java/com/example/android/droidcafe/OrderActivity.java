@@ -1,19 +1,3 @@
-/*
- * Copyright (C) 2016 Google Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.example.android.droidcafe;
 
 import android.content.Intent;
@@ -24,6 +8,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.DialogFragment;
 
 /**
  * Écran de commande : affiche la commande reçue de MainActivity, le formulaire
@@ -72,5 +57,28 @@ public class OrderActivity extends AppCompatActivity {
                 displayToast(getString(R.string.pick_up));
             }
         }
+    }
+
+    /**
+     * Gestionnaire de clic du bouton Date : affiche le sélecteur de date.
+     */
+    public void showDatePicker(View view) {
+        // Crée le Fragment du sélecteur et l'affiche via le FragmentManager
+        DialogFragment newFragment = new DatePickerFragment();
+        newFragment.show(getSupportFragmentManager(), getString(R.string.datepicker));
+    }
+
+    /**
+     * Reçoit la date choisie (appelée par DatePickerFragment) et l'affiche dans un Toast.
+     */
+    public void processDatePickerResult(int year, int month, int day) {
+        String month_string = Integer.toString(month + 1);   // +1 : janvier vaut 0
+        String day_string = Integer.toString(day);
+        String year_string = Integer.toString(year);
+        String dateMessage = (month_string +
+                "/" + day_string + "/" + year_string);
+
+        Toast.makeText(this, getString(R.string.date) + dateMessage,
+                Toast.LENGTH_SHORT).show();
     }
 }
